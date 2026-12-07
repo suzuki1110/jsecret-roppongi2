@@ -119,3 +119,7 @@ body.page .sec-light h1, body.page .sec-light h2, body.page .sec-light h3, body.
 .quick-contact p{ margin-bottom: 1rem; }
 .quick-contact .btn-group{ justify-content: center; }
 @media (max-width: 560px){ .quick-contact .btn{ width: 100%; } }
+
+/* 写真の注記（イメージ写真の表記など） */
+.photo-figure{ margin: 0 0 1.4rem; }
+.photo-note{ font-size: 0.8rem; color: var(--text-sub); margin-top: 0.5rem; text-align: right; }
