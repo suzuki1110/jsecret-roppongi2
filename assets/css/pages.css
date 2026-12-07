@@ -131,3 +131,15 @@ body.page .sec-light h1, body.page .sec-light h2, body.page .sec-light h3, body.
 }
 .lightbox.is-loading::before{ opacity: 0.8; }
 .lightbox.is-loading img{ opacity: 0; }
+
+/* 予約フォーム：同意欄・入力エラー・送信結果・迷惑送信対策 */
+.form-agree label{ display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.form-agree input[type="checkbox"]{ width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+.form-hp{ position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-row .field-error{ display: block; color: #f0a37c; font-size: 0.85rem; margin-top: 0.4rem; }
+.form-row [aria-invalid="true"]{ border-color: #f0a37c !important; }
+.form-status{ border: 1px solid rgba(255,255,255,0.2); padding: 1.2rem 1.4rem; line-height: 1.9; }
+.form-status.is-success{ border-color: var(--accent); }
+.form-status.is-error, .form-status.is-notice{ border-color: #f0a37c; }
+.form-status .btn-group{ margin-top: 1rem; }
+button[type="submit"][disabled]{ opacity: 0.6; cursor: wait; }
