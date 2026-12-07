@@ -17,8 +17,10 @@
     var img = slides[i] && slides[i].querySelector('img[data-src]');
     if (img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }
   }
-  if (document.readyState === 'complete') { ensureLoaded((current + 1) % slides.length); }
-  else { window.addEventListener('load', function () { ensureLoaded((current + 1) % slides.length); }); }
+  // 次の写真は、切り替えの少し前（表示から3秒後）に読み込み始める
+  function preloadNext() { setTimeout(function () { ensureLoaded((current + 1) % slides.length); }, 3000); }
+  if (document.readyState === 'complete') { preloadNext(); }
+  else { window.addEventListener('load', preloadNext); }
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var intervalMs = 7000; // 6〜8秒でクロスフェード
