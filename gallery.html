@@ -5,11 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>空間・フォトギャラリー｜J.secret 六本木</title>
 <meta name="description" content="店内・テラス・BBQ・パーティー・ライブなど、カテゴリー別の空間写真ギャラリー。">
-<!-- DEMO ONLY: 正式公開時に下のnoindex行を削除してください -->
+<link rel="canonical" href="https://j-secret.jp/gallery.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="J.secret 六本木">
+<meta property="og:title" content="空間・フォトギャラリー｜J.secret 六本木">
+<meta property="og:description" content="店内・テラス・BBQ・パーティー・ライブなど、カテゴリー別の空間写真ギャラリー。">
+<meta property="og:url" content="https://j-secret.jp/gallery.html">
+<meta property="og:image" content="https://j-secret.jp/assets/images/hero/hero-01-entrance.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- 公開前のため検索除外中。正式公開の確認後に次の1行を削除する（監査H5） -->
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/reset.css">
 <link rel="stylesheet" href="assets/css/common.css">
 <link rel="stylesheet" href="assets/css/pages.css">
@@ -38,10 +50,13 @@
   <nav aria-label="グローバルナビゲーション">
     <a href="index.html"><span class="en">HOME</span>ホーム</a>
     <a href="concept.html"><span class="en">CONCEPT</span>J secretについて</a>
+    <a href="why.html"><span class="en">WHY J.secret</span>3つのなぜ</a>
     <a href="courses/index.html"><span class="en">COURSE</span>コース</a>
-    <a href="gallery.html"><span class="en">SPACE & GALLERY</span>空間・写真</a>
+    <a href="usecase.html"><span class="en">SCENE</span>利用シーン</a>
+    <a href="gallery.html" aria-current="page"><span class="en">SPACE &amp; GALLERY</span>空間・写真</a>
     <a href="events.html"><span class="en">EVENT</span>イベント実績</a>
     <a href="voices.html"><span class="en">VOICE</span>お客様の声</a>
+    <a href="flow.html"><span class="en">HOW IT WORKS</span>初めての方へ</a>
     <a href="faq.html"><span class="en">FAQ</span>よくある質問</a>
     <a href="access.html"><span class="en">ACCESS</span>アクセス</a>
     <a href="contact.html"><span class="en">CONTACT</span>予約・お問い合わせ</a>
@@ -60,106 +75,106 @@
 <section>
   <div class="section-inner">
     <div class="filter-bar" role="tablist" aria-label="写真カテゴリー">
-      <button class="filter-btn is-active" data-filter="all">すべて</button>
-      <button class="filter-btn" data-filter="space">店内・空間</button>
-      <button class="filter-btn" data-filter="bbq">BBQ</button>
-      <button class="filter-btn" data-filter="food">料理</button>
-      <button class="filter-btn" data-filter="party">パーティー</button>
-      <button class="filter-btn" data-filter="live">ライブ</button>
-      <button class="filter-btn" data-filter="dance">ダンス</button>
-      <button class="filter-btn" data-filter="family">子ども会・ママ会</button>
-      <button class="filter-btn" data-filter="business">会社イベント</button>
-      <button class="filter-btn" data-filter="layout">レイアウト</button>
-      <button class="filter-btn" data-filter="exterior">外観</button>
+      <button type="button" class="filter-btn is-active" data-filter="all">すべて</button>
+      <button type="button" class="filter-btn" data-filter="space">店内・空間</button>
+      <button type="button" class="filter-btn" data-filter="bbq">BBQ</button>
+      <button type="button" class="filter-btn" data-filter="food">料理</button>
+      <button type="button" class="filter-btn" data-filter="party">パーティー</button>
+      <button type="button" class="filter-btn" data-filter="live">ライブ</button>
+      <button type="button" class="filter-btn" data-filter="dance">ダンス</button>
+      <button type="button" class="filter-btn" data-filter="family">子ども会・ママ会</button>
+      <button type="button" class="filter-btn" data-filter="business">会社イベント</button>
+      <button type="button" class="filter-btn" data-filter="layout">レイアウト</button>
+      <button type="button" class="filter-btn" data-filter="exterior">外観</button>
     </div>
     <div class="gallery-grid">
-      <figure data-cat="space">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/space/space-tables-day.jpg" data-caption="20名利用時のテーブルレイアウト"><img src="./assets/images/space/space-tables-day.jpg" alt="店内テーブルの様子" width="660" height="660" loading="lazy"></a></div>
-        <figcaption>20名利用時のテーブルレイアウト</figcaption>
+      <figure data-cat="exterior">
+        <div class="g-photo"><a href="./assets/images/exterior/exterior-entrance.jpg" class="lightbox-trigger" data-full="./assets/images/exterior/exterior-entrance.jpg" data-caption="J.secret 六本木の入口"><img src="./assets/images/thumbs/exterior-entrance.webp" alt="入口・外観" width="640" height="416" loading="lazy" decoding="async"></a></div>
+        <figcaption>J.secret 六本木の入口</figcaption>
       </figure>
       <figure data-cat="space">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/space/space-private-table.jpg" data-caption="少人数利用時のテーブル配置"><img src="./assets/images/space/space-private-table.jpg" alt="貸切テーブル配置" width="660" height="660" loading="lazy"></a></div>
-        <figcaption>少人数利用時のテーブル配置</figcaption>
+        <div class="g-photo"><a href="./assets/images/space/space-terrace-night.jpg" class="lightbox-trigger" data-full="./assets/images/space/space-terrace-night.jpg" data-caption="夜のテラス空間"><img src="./assets/images/thumbs/space-terrace-night.webp" alt="テラス夜景" width="640" height="640" loading="lazy" decoding="async"></a></div>
+        <figcaption>夜のテラス空間</figcaption>
       </figure>
       <figure data-cat="layout">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/space/space-layout-square.jpg" data-caption="会社懇親会での立食に近いレイアウト"><img src="./assets/images/space/space-layout-square.jpg" alt="大人数向け正方形レイアウト" width="660" height="660" loading="lazy"></a></div>
-        <figcaption>会社懇親会での立食に近いレイアウト</figcaption>
-      </figure>
-      <figure data-cat="layout">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/space/space-layout-long.jpg" data-caption="宴会向けに連結したテーブルレイアウト"><img src="./assets/images/space/space-layout-long.jpg" alt="大人数向け一本化レイアウト" width="660" height="660" loading="lazy"></a></div>
+        <div class="g-photo"><a href="./assets/images/space/space-layout-long.jpg" class="lightbox-trigger" data-full="./assets/images/space/space-layout-long.jpg" data-caption="宴会向けに連結したテーブルレイアウト"><img src="./assets/images/thumbs/space-layout-long.webp" alt="大人数向け一本化レイアウト" width="640" height="640" loading="lazy" decoding="async"></a></div>
         <figcaption>宴会向けに連結したテーブルレイアウト</figcaption>
       </figure>
       <figure data-cat="space">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/space/space-terrace-night.jpg" data-caption="夜のテラス空間"><img src="./assets/images/space/space-terrace-night.jpg" alt="テラス夜景" width="1440" height="1440" loading="lazy"></a></div>
-        <figcaption>夜のテラス空間</figcaption>
+        <div class="g-photo"><a href="./assets/images/space/space-tables-day.jpg" class="lightbox-trigger" data-full="./assets/images/space/space-tables-day.jpg" data-caption="20名利用時のテーブルレイアウト"><img src="./assets/images/thumbs/space-tables-day.webp" alt="店内テーブルの様子" width="640" height="640" loading="lazy" decoding="async"></a></div>
+        <figcaption>20名利用時のテーブルレイアウト</figcaption>
+      </figure>
+      <figure data-cat="space">
+        <div class="g-photo"><a href="./assets/images/space/space-private-table.jpg" class="lightbox-trigger" data-full="./assets/images/space/space-private-table.jpg" data-caption="少人数利用時のテーブル配置"><img src="./assets/images/thumbs/space-private-table.webp" alt="貸切テーブル配置" width="640" height="640" loading="lazy" decoding="async"></a></div>
+        <figcaption>少人数利用時のテーブル配置</figcaption>
+      </figure>
+      <figure data-cat="layout">
+        <div class="g-photo"><a href="./assets/images/space/space-layout-square.jpg" class="lightbox-trigger" data-full="./assets/images/space/space-layout-square.jpg" data-caption="会社懇親会での立食に近いレイアウト"><img src="./assets/images/thumbs/space-layout-square.webp" alt="大人数向け正方形レイアウト" width="640" height="640" loading="lazy" decoding="async"></a></div>
+        <figcaption>会社懇親会での立食に近いレイアウト</figcaption>
       </figure>
       <figure data-cat="bbq">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/space/space-rooftop.jpg" data-caption="BBQグリルの設置スペース"><img src="./assets/images/space/space-rooftop.jpg" alt="屋上グリル設備" width="703" height="703" loading="lazy"></a></div>
+        <div class="g-photo"><a href="./assets/images/space/space-rooftop.jpg" class="lightbox-trigger" data-full="./assets/images/space/space-rooftop.jpg" data-caption="BBQグリルの設置スペース"><img src="./assets/images/thumbs/space-rooftop.webp" alt="ガラス屋根のテラスとBBQグリル" width="640" height="640" loading="lazy" decoding="async"></a></div>
         <figcaption>BBQグリルの設置スペース</figcaption>
       </figure>
+      <figure data-cat="bbq">
+        <div class="g-photo"><a href="./assets/images/party/party-halloween.jpg" class="lightbox-trigger" data-full="./assets/images/party/party-halloween.jpg" data-caption="夜のテラス席とBBQテーブル"><img src="./assets/images/thumbs/party-halloween.webp" alt="夜のテラスに用意したBBQテーブル" width="640" height="640" loading="lazy" decoding="async"></a></div>
+        <figcaption>夜のテラス席とBBQテーブル</figcaption>
+      </figure>
+      <figure data-cat="bbq">
+        <div class="g-photo"><a href="./assets/images/food/food-grill-equip.jpg" class="lightbox-trigger" data-full="./assets/images/food/food-grill-equip.jpg" data-caption="本格グリル機材のディテール"><img src="./assets/images/thumbs/food-grill-equip.webp" alt="BBQグリル機材" width="640" height="640" loading="lazy" decoding="async"></a></div>
+        <figcaption>本格グリル機材のディテール</figcaption>
+      </figure>
       <figure data-cat="food">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/food/food-meat-platter.jpg" data-caption="コースで提供するお肉の一例"><img src="./assets/images/food/food-meat-platter.jpg" alt="上質なお肉の盛り付け" width="1600" height="1600" loading="lazy"></a></div>
+        <div class="g-photo"><a href="./assets/images/food/food-meat-platter.jpg" class="lightbox-trigger" data-full="./assets/images/food/food-meat-platter.jpg" data-caption="コースで提供するお肉の一例"><img src="./assets/images/thumbs/food-meat-platter.webp" alt="上質なお肉の盛り付け" width="640" height="640" loading="lazy" decoding="async"></a></div>
         <figcaption>コースで提供するお肉の一例</figcaption>
       </figure>
       <figure data-cat="food">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/food/food-wagyu.jpg" data-caption="スペシャルコースの黒毛和牛"><img src="./assets/images/food/food-wagyu.jpg" alt="黒毛和牛の盛り付け" width="960" height="720" loading="lazy"></a></div>
+        <div class="g-photo"><a href="./assets/images/food/food-wagyu.jpg" class="lightbox-trigger" data-full="./assets/images/food/food-wagyu.jpg" data-caption="スペシャルコースの黒毛和牛"><img src="./assets/images/thumbs/food-wagyu.webp" alt="黒毛和牛の盛り付け" width="640" height="480" loading="lazy" decoding="async"></a></div>
         <figcaption>スペシャルコースの黒毛和牛</figcaption>
       </figure>
       <figure data-cat="food">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/food/food-chef-prep.jpg" data-caption="スタッフによる仕込み風景"><img src="./assets/images/food/food-chef-prep.jpg" alt="仕込みの様子" width="960" height="540" loading="lazy"></a></div>
+        <div class="g-photo"><a href="./assets/images/food/food-chef-prep.jpg" class="lightbox-trigger" data-full="./assets/images/food/food-chef-prep.jpg" data-caption="スタッフによる仕込み風景"><img src="./assets/images/thumbs/food-chef-prep.webp" alt="仕込みの様子" width="640" height="360" loading="lazy" decoding="async"></a></div>
         <figcaption>スタッフによる仕込み風景</figcaption>
       </figure>
-      <figure data-cat="bbq">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/food/food-grill-equip.jpg" data-caption="本格グリル機材のディテール"><img src="./assets/images/food/food-grill-equip.jpg" alt="BBQグリル機材" width="900" height="900" loading="lazy"></a></div>
-        <figcaption>本格グリル機材のディテール</figcaption>
-      </figure>
       <figure data-cat="party">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/party/party-group-large.jpg" data-caption="貸切パーティーの様子"><img src="./assets/images/party/party-group-large.jpg" alt="大人数パーティー全景" width="1440" height="1920" loading="lazy"></a></div>
+        <div class="g-photo"><a href="./assets/images/party/party-group-large.jpg" class="lightbox-trigger" data-full="./assets/images/party/party-group-large.jpg" data-caption="貸切パーティーの様子"><img src="./assets/images/thumbs/party-group-large.webp" alt="大人数パーティー全景" width="640" height="853" loading="lazy" decoding="async"></a></div>
         <figcaption>貸切パーティーの様子</figcaption>
       </figure>
       <figure data-cat="party">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/party/party-kanpai.jpg" data-caption="貸切パーティーでの乾杯シーン"><img src="./assets/images/party/party-kanpai.jpg" alt="乾杯の瞬間" width="673" height="419" loading="lazy"></a></div>
+        <div class="g-photo"><a href="./assets/images/party/party-kanpai.jpg" class="lightbox-trigger" data-full="./assets/images/party/party-kanpai.jpg" data-caption="貸切パーティーでの乾杯シーン"><img src="./assets/images/thumbs/party-kanpai.webp" alt="乾杯の瞬間" width="640" height="398" loading="lazy" decoding="async"></a></div>
         <figcaption>貸切パーティーでの乾杯シーン</figcaption>
       </figure>
-      <figure data-cat="party">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/party/party-halloween.jpg" data-caption="装飾を施したパーティー会場"><img src="./assets/images/party/party-halloween.jpg" alt="ハロウィン装飾" width="1440" height="1440" loading="lazy"></a></div>
-        <figcaption>装飾を施したパーティー会場</figcaption>
-      </figure>
-      <figure data-cat="live">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/live/live-acoustic.jpg" data-caption="ライブイベント開催時の様子"><img src="./assets/images/live/live-acoustic.jpg" alt="弾き語りライブ" width="960" height="540" loading="lazy"></a></div>
-        <figcaption>ライブイベント開催時の様子</figcaption>
-      </figure>
-      <figure data-cat="live">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/live/live-violin.jpg" data-caption="生演奏イベントの様子"><img src="./assets/images/live/live-violin.jpg" alt="バイオリン生演奏" width="960" height="540" loading="lazy"></a></div>
-        <figcaption>生演奏イベントの様子</figcaption>
-      </figure>
-      <figure data-cat="live">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/live/live-piano.jpg" data-caption="食事中に流れる生ピアノ"><img src="./assets/images/live/live-piano.jpg" alt="ピアノ生演奏" width="1440" height="810" loading="lazy"></a></div>
-        <figcaption>食事中に流れる生ピアノ</figcaption>
-      </figure>
-      <figure data-cat="dance">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/dance/dance-belly.jpg" data-caption="ダンスイベント開催時のステージ配置"><img src="./assets/images/dance/dance-belly.jpg" alt="ベリーダンスショー" width="1567" height="1045" loading="lazy"></a></div>
-        <figcaption>ダンスイベント開催時のステージ配置</figcaption>
+      <figure data-cat="business">
+        <div class="g-photo"><a href="./assets/images/business/business-kimono-service.jpg" class="lightbox-trigger" data-full="./assets/images/business/business-kimono-service.jpg" data-caption="企業利用時のおもてなしの様子"><img src="./assets/images/thumbs/business-kimono-service.webp" alt="会社懇親会での接客" width="640" height="443" loading="lazy" decoding="async"></a></div>
+        <figcaption>企業利用時のおもてなしの様子</figcaption>
       </figure>
       <figure data-cat="family">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/family/family-kids.jpg" data-caption="子どもを含む集まりの様子"><img src="./assets/images/family/family-kids.jpg" alt="子ども会利用時の店内" width="1265" height="711" loading="lazy"></a></div>
+        <div class="g-photo"><a href="./assets/images/family/family-kids.jpg" class="lightbox-trigger" data-full="./assets/images/family/family-kids.jpg" data-caption="子どもを含む集まりの様子"><img src="./assets/images/thumbs/family-kids.webp" alt="子ども会利用時の店内" width="640" height="360" loading="lazy" decoding="async"></a></div>
         <figcaption>子どもを含む集まりの様子</figcaption>
       </figure>
       <figure data-cat="family">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/family/family-dog.jpg" data-caption="ペット同伴での利用シーン"><img src="./assets/images/family/family-dog.jpg" alt="ワンちゃん同伴会" width="960" height="720" loading="lazy"></a></div>
+        <div class="g-photo"><a href="./assets/images/family/family-dog.jpg" class="lightbox-trigger" data-full="./assets/images/family/family-dog.jpg" data-caption="ペット同伴での利用シーン"><img src="./assets/images/thumbs/family-dog.webp" alt="ワンちゃん同伴会" width="640" height="480" loading="lazy" decoding="async"></a></div>
         <figcaption>ペット同伴での利用シーン</figcaption>
       </figure>
-      <figure data-cat="business">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/business/business-kimono-service.jpg" data-caption="企業利用時のおもてなしの様子"><img src="./assets/images/business/business-kimono-service.jpg" alt="会社懇親会での接客" width="960" height="665" loading="lazy"></a></div>
-        <figcaption>企業利用時のおもてなしの様子</figcaption>
+      <figure data-cat="live">
+        <div class="g-photo"><a href="./assets/images/live/live-piano.jpg" class="lightbox-trigger" data-full="./assets/images/live/live-piano.jpg" data-caption="食事中に流れる生ピアノ"><img src="./assets/images/thumbs/live-piano.webp" alt="ピアノ生演奏" width="640" height="360" loading="lazy" decoding="async"></a></div>
+        <figcaption>食事中に流れる生ピアノ</figcaption>
+      </figure>
+      <figure data-cat="live">
+        <div class="g-photo"><a href="./assets/images/live/live-acoustic.jpg" class="lightbox-trigger" data-full="./assets/images/live/live-acoustic.jpg" data-caption="ライブイベント開催時の様子"><img src="./assets/images/thumbs/live-acoustic.webp" alt="弾き語りライブ" width="640" height="360" loading="lazy" decoding="async"></a></div>
+        <figcaption>ライブイベント開催時の様子</figcaption>
+      </figure>
+      <figure data-cat="live">
+        <div class="g-photo"><a href="./assets/images/live/live-violin.jpg" class="lightbox-trigger" data-full="./assets/images/live/live-violin.jpg" data-caption="生演奏イベントの様子"><img src="./assets/images/thumbs/live-violin.webp" alt="バイオリン生演奏" width="640" height="360" loading="lazy" decoding="async"></a></div>
+        <figcaption>生演奏イベントの様子</figcaption>
+      </figure>
+      <figure data-cat="dance">
+        <div class="g-photo"><a href="./assets/images/dance/dance-belly.jpg" class="lightbox-trigger" data-full="./assets/images/dance/dance-belly.jpg" data-caption="ダンスイベント開催時のステージ配置"><img src="./assets/images/thumbs/dance-belly.webp" alt="ベリーダンスショー" width="640" height="427" loading="lazy" decoding="async"></a></div>
+        <figcaption>ダンスイベント開催時のステージ配置</figcaption>
       </figure>
       <figure data-cat="business">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/business/business-seminar.jpg" data-caption="映像設備を使ったセミナー開催時の様子"><img src="./assets/images/business/business-seminar.jpg" alt="セミナー利用" width="960" height="664" loading="lazy"></a></div>
+        <div class="g-photo"><a href="./assets/images/business/business-seminar.jpg" class="lightbox-trigger" data-full="./assets/images/business/business-seminar.jpg" data-caption="映像設備を使ったセミナー開催時の様子"><img src="./assets/images/thumbs/business-seminar.webp" alt="セミナー利用" width="640" height="443" loading="lazy" decoding="async"></a></div>
         <figcaption>映像設備を使ったセミナー開催時の様子</figcaption>
-      </figure>
-      <figure data-cat="exterior">
-        <div class="g-photo"><a href="#" class="lightbox-trigger" data-full="./assets/images/exterior/exterior-entrance.jpg" data-caption="J.secret 六本木の入口"><img src="./assets/images/exterior/exterior-entrance.jpg" alt="入口・外観" width="1416" height="920" loading="lazy"></a></div>
-        <figcaption>J.secret 六本木の入口</figcaption>
       </figure>
     </div>
   </div>
@@ -175,10 +190,10 @@
       InstagramなどSNSでシェアいただいた投稿をこちらでご紹介予定です。アカウントが確定次第、実際の投稿を埋め込みます。
     </p>
     <div class="gallery-grid">
-      <figure><div class="g-photo"><img src="./assets/images/party/party-kanpai.jpg" alt="SNS投稿サンプル" width="673" height="419" loading="lazy"></div><figcaption>[要確認：実際のSNS投稿に差し替え]</figcaption></figure>
-      <figure><div class="g-photo"><img src="./assets/images/dance/dance-belly.jpg" alt="SNS投稿サンプル" width="1567" height="1045" loading="lazy"></div><figcaption>[要確認：実際のSNS投稿に差し替え]</figcaption></figure>
-      <figure><div class="g-photo"><img src="./assets/images/food/food-wagyu.jpg" alt="SNS投稿サンプル" width="960" height="720" loading="lazy"></div><figcaption>[要確認：実際のSNS投稿に差し替え]</figcaption></figure>
-      <figure><div class="g-photo"><img src="./assets/images/family/family-dog.jpg" alt="SNS投稿サンプル" width="960" height="720" loading="lazy"></div><figcaption>[要確認：実際のSNS投稿に差し替え]</figcaption></figure>
+      <figure><div class="g-photo"><img src="./assets/images/party/party-kanpai.jpg" alt="乾杯の様子" width="673" height="419" loading="lazy"></div><figcaption>[要確認：実際のSNS投稿に差し替え]</figcaption></figure>
+      <figure><div class="g-photo"><img src="./assets/images/dance/dance-belly.jpg" alt="ベリーダンスイベントの集合写真" width="1567" height="1045" loading="lazy"></div><figcaption>[要確認：実際のSNS投稿に差し替え]</figcaption></figure>
+      <figure><div class="g-photo"><img src="./assets/images/food/food-wagyu.jpg" alt="霜降り肉の盛り付け" width="960" height="720" loading="lazy"></div><figcaption>[要確認：実際のSNS投稿に差し替え]</figcaption></figure>
+      <figure><div class="g-photo"><img src="./assets/images/family/family-dog.jpg" alt="テーブル席の犬とチーズの盛り合わせ" width="960" height="720" loading="lazy"></div><figcaption>[要確認：実際のSNS投稿に差し替え]</figcaption></figure>
     </div>
     <div style="text-align:center; margin-top:2rem;">
       <a class="btn btn-outline-dark" href="#" onclick="return false;">Instagramをフォローする（要URL）</a>
@@ -186,8 +201,10 @@
   </div>
 </section>
 
-<div class="lightbox" aria-hidden="true">
-  <button class="lightbox-close" aria-label="閉じる">×</button>
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="写真の拡大表示" aria-hidden="true">
+  <button type="button" class="lightbox-close" aria-label="閉じる">×</button>
+  <button type="button" class="lightbox-nav lightbox-prev" aria-label="前の写真">‹</button>
+  <button type="button" class="lightbox-nav lightbox-next" aria-label="次の写真">›</button>
   <figure>
     <img src="" alt="">
     <figcaption></figcaption>
@@ -197,10 +214,13 @@
   <span class="mincho">J.secret 六本木</span>
   <div class="flinks">
     <a href="concept.html">J secretについて</a>
+    <a href="why.html">3つのなぜ</a>
     <a href="courses/index.html">コース</a>
+    <a href="usecase.html">利用シーン</a>
     <a href="gallery.html">空間・写真</a>
     <a href="events.html">イベント実績</a>
     <a href="voices.html">お客様の声</a>
+    <a href="flow.html">初めての方へ</a>
     <a href="faq.html">FAQ</a>
     <a href="access.html">アクセス</a>
     <a href="contact.html">予約・お問い合わせ</a>
@@ -215,12 +235,13 @@
 
 <nav class="sticky-cta" aria-label="お問い合わせ">
   <ul>
-    <li><a href="https://lin.ee/gGjYXl0" target="_blank" rel="noopener"><span class="cta-icon">💬</span>LINEで相談</a></li>
-    <li><a href="contact.html"><span class="cta-icon">📅</span>空き状況を確認</a></li>
+    <li class="cta-main"><a href="https://lin.ee/gGjYXl0" target="_blank" rel="noopener"><span class="cta-icon">💬</span>LINEで空き状況を相談</a></li>
+    <!-- 予約フォーム有効化後に戻す: <li><a href="contact.html"><span class="cta-icon">📅</span>空き状況を確認</a></li> -->
     <li><a href="tel:0362778313"><span class="cta-icon">📞</span>電話</a></li>
   </ul>
 </nav>
 
 <script src="assets/js/common.js"></script>
+<script src="assets/js/gallery.js"></script>
 </body>
 </html>

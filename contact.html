@@ -5,11 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>予約・お問い合わせ｜J.secret 六本木</title>
 <meta name="description" content="空き状況確認、料金相談、下見予約など、J.secretへのお問い合わせ。">
-<!-- DEMO ONLY: 正式公開時に下のnoindex行を削除してください -->
+<link rel="canonical" href="https://j-secret.jp/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="J.secret 六本木">
+<meta property="og:title" content="予約・お問い合わせ｜J.secret 六本木">
+<meta property="og:description" content="空き状況確認、料金相談、下見予約など、J.secretへのお問い合わせ。">
+<meta property="og:url" content="https://j-secret.jp/contact.html">
+<meta property="og:image" content="https://j-secret.jp/assets/images/hero/hero-01-entrance.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- 公開前のため検索除外中。正式公開の確認後に次の1行を削除する（監査H5） -->
 <meta name="robots" content="noindex, nofollow, noarchive">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/reset.css">
 <link rel="stylesheet" href="assets/css/common.css">
 <link rel="stylesheet" href="assets/css/pages.css">
@@ -38,13 +50,16 @@
   <nav aria-label="グローバルナビゲーション">
     <a href="index.html"><span class="en">HOME</span>ホーム</a>
     <a href="concept.html"><span class="en">CONCEPT</span>J secretについて</a>
+    <a href="why.html"><span class="en">WHY J.secret</span>3つのなぜ</a>
     <a href="courses/index.html"><span class="en">COURSE</span>コース</a>
-    <a href="gallery.html"><span class="en">SPACE & GALLERY</span>空間・写真</a>
+    <a href="usecase.html"><span class="en">SCENE</span>利用シーン</a>
+    <a href="gallery.html"><span class="en">SPACE &amp; GALLERY</span>空間・写真</a>
     <a href="events.html"><span class="en">EVENT</span>イベント実績</a>
     <a href="voices.html"><span class="en">VOICE</span>お客様の声</a>
+    <a href="flow.html"><span class="en">HOW IT WORKS</span>初めての方へ</a>
     <a href="faq.html"><span class="en">FAQ</span>よくある質問</a>
     <a href="access.html"><span class="en">ACCESS</span>アクセス</a>
-    <a href="contact.html"><span class="en">CONTACT</span>予約・お問い合わせ</a>
+    <a href="contact.html" aria-current="page"><span class="en">CONTACT</span>予約・お問い合わせ</a>
   </nav>
 </div>
 <nav class="breadcrumb" aria-label="パンくずリスト">
@@ -59,6 +74,14 @@
 
 <section>
   <div class="section-inner" style="max-width:760px;">
+    <div class="quick-contact">
+      <p>お急ぎの方・空き状況の確認は、LINEまたはお電話でもご相談いただけます。</p>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://lin.ee/gGjYXl0" target="_blank" rel="noopener">LINEで相談する</a>
+        <a class="btn btn-outline" href="tel:0362778313">電話する 03-6277-8313</a>
+      </div>
+    </div>
+
     <div class="form-notice">
       これはデモ版です。現在フォームからの送信はできません。<br>
       正式公開時にフォーム送信機能（外部フォームサービスまたはWordPress実装）を追加してください。
@@ -70,25 +93,27 @@
       <div class="card"><h3>イベント相談</h3><p>ライブ・ダンス・カラオケなどのご相談も。</p></div>
     </div>
 
-    <form class="form-grid" onsubmit="return false;">
+    <!-- 送信先（GASのウェブアプリURL）は data-endpoint に設定する。空の間は送信しない（デモ動作）。
+         送信テスト完了後に、data-endpoint の設定・onsubmit属性とデモ表示の削除・送信ボタン表記の変更を行う -->
+    <form class="form-grid" id="reserve-form" onsubmit="return false;" data-endpoint="">
       <div class="form-2col">
         <div class="form-row">
           <label for="f-name">お名前<span class="req">必須</span></label>
-          <input type="text" id="f-name" name="name" required>
+          <input type="text" id="f-name" name="name" autocomplete="name" maxlength="50" required>
         </div>
         <div class="form-row">
           <label for="f-org">会社名・団体名<span class="opt">任意</span></label>
-          <input type="text" id="f-org" name="organization">
+          <input type="text" id="f-org" name="organization" autocomplete="organization" maxlength="100">
         </div>
       </div>
       <div class="form-2col">
         <div class="form-row">
           <label for="f-email">メールアドレス<span class="req">必須</span></label>
-          <input type="email" id="f-email" name="email" required>
+          <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" maxlength="254" required>
         </div>
         <div class="form-row">
           <label for="f-tel">電話番号<span class="req">必須</span></label>
-          <input type="tel" id="f-tel" name="tel" required>
+          <input type="tel" id="f-tel" name="tel" autocomplete="tel" inputmode="tel" maxlength="20" required>
         </div>
       </div>
       <div class="form-2col">
@@ -98,19 +123,20 @@
         </div>
         <div class="form-row">
           <label for="f-time">利用希望時間<span class="opt">任意</span></label>
-          <input type="text" id="f-time" name="time" placeholder="例：19:00〜21:00">
+          <input type="text" id="f-time" name="time" placeholder="例：19:00〜21:00" maxlength="50">
         </div>
       </div>
       <div class="form-2col">
         <div class="form-row">
           <label for="f-people">利用人数<span class="opt">任意</span></label>
-          <input type="text" id="f-people" name="people">
+          <input type="text" id="f-people" name="people" inputmode="numeric" placeholder="例：25" maxlength="10">
         </div>
         <div class="form-row">
           <label for="f-course">希望コース<span class="opt">任意</span></label>
           <select id="f-course" name="course">
             <option value="">選択してください</option>
             <option value="basic">ベーシックコース</option>
+            <option value="standard">スタンダードコース</option>
             <option value="special">スペシャルコース</option>
             <option value="rental">レンタルスペース</option>
             <option value="undecided">まだ決めていない</option>
@@ -131,16 +157,25 @@
         </select>
       </div>
       <div class="form-row">
-        <label>下見希望<span class="opt">任意</span></label>
-        <select name="viewing">
+        <label for="f-viewing">下見希望<span class="opt">任意</span></label>
+        <select id="f-viewing" name="viewing">
           <option value="no">希望しない</option>
           <option value="yes">下見を希望する</option>
         </select>
       </div>
       <div class="form-row">
         <label for="f-message">お問い合わせ内容<span class="req">必須</span></label>
-        <textarea id="f-message" name="message" required placeholder="持ち込みの相談、イベント利用の相談など、自由にご記入ください"></textarea>
+        <textarea id="f-message" name="message" maxlength="2000" required placeholder="持ち込みの相談、イベント利用の相談など、自由にご記入ください"></textarea>
       </div>
+      <div class="form-row form-agree">
+        <label for="f-agree"><input type="checkbox" id="f-agree" name="agree" value="yes" required> <a href="privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意する<span class="req">必須</span></label>
+      </div>
+      <!-- 迷惑送信対策：人には見えない入力欄。値が入っていれば機械による送信として破棄する -->
+      <div class="form-hp" aria-hidden="true">
+        <label for="f-website">この欄には何も入力しないでください</label>
+        <input type="text" id="f-website" name="website" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="form-status" role="status" aria-live="polite" hidden></div>
       <div style="text-align:center; margin-top:1rem;">
         <button type="submit" class="btn btn-primary">送信する（デモ版のため送信されません）</button>
       </div>
@@ -151,10 +186,13 @@
   <span class="mincho">J.secret 六本木</span>
   <div class="flinks">
     <a href="concept.html">J secretについて</a>
+    <a href="why.html">3つのなぜ</a>
     <a href="courses/index.html">コース</a>
+    <a href="usecase.html">利用シーン</a>
     <a href="gallery.html">空間・写真</a>
     <a href="events.html">イベント実績</a>
     <a href="voices.html">お客様の声</a>
+    <a href="flow.html">初めての方へ</a>
     <a href="faq.html">FAQ</a>
     <a href="access.html">アクセス</a>
     <a href="contact.html">予約・お問い合わせ</a>
@@ -169,12 +207,13 @@
 
 <nav class="sticky-cta" aria-label="お問い合わせ">
   <ul>
-    <li><a href="https://lin.ee/gGjYXl0" target="_blank" rel="noopener"><span class="cta-icon">💬</span>LINEで相談</a></li>
-    <li><a href="contact.html"><span class="cta-icon">📅</span>空き状況を確認</a></li>
+    <li class="cta-main"><a href="https://lin.ee/gGjYXl0" target="_blank" rel="noopener"><span class="cta-icon">💬</span>LINEで空き状況を相談</a></li>
+    <!-- 予約フォーム有効化後に戻す: <li><a href="contact.html"><span class="cta-icon">📅</span>空き状況を確認</a></li> -->
     <li><a href="tel:0362778313"><span class="cta-icon">📞</span>電話</a></li>
   </ul>
 </nav>
 
 <script src="assets/js/common.js"></script>
+<script src="assets/js/contact-form.js"></script>
 </body>
 </html>

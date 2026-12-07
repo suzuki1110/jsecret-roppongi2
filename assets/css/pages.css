@@ -36,12 +36,39 @@
 .lightbox{
   position: fixed; inset: 0; z-index: 300; background: rgba(10,8,6,0.94);
   display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none; transition: opacity .3s ease;
+  opacity: 0; pointer-events: none; visibility: hidden;
+  transition: opacity .3s ease, visibility 0s linear .3s;
 }
-.lightbox.is-open{ opacity: 1; pointer-events: auto; }
-.lightbox img{ max-width: 90vw; max-height: 82vh; object-fit: contain; }
-.lightbox figcaption{ color: #f4ede0; text-align: center; margin-top: 1rem; font-size: 0.85rem; }
-.lightbox-close{ position: absolute; top: 1.6rem; right: 5vw; color: #f4ede0; font-size: 1.8rem; width: 44px; height: 44px; }
+.lightbox.is-open{ opacity: 1; pointer-events: auto; visibility: visible; transition: opacity .3s ease; }
+.lightbox figure{ margin: 0; display: flex; flex-direction: column; align-items: center; }
+/* 縦横比を保ったまま、画面内（横90%・縦80%）に収める */
+.lightbox img{ width: auto; height: auto; max-width: 90vw; max-height: 80vh; max-height: 80dvh; object-fit: contain; }
+.lightbox figcaption{ color: #f4ede0; text-align: center; margin-top: 1rem; font-size: 0.9rem; padding: 0 1rem; }
+.lightbox-close{
+  position: absolute; top: max(1rem, env(safe-area-inset-top)); right: 4vw; z-index: 2;
+  width: 48px; height: 48px; border-radius: 50%;
+  color: #f4ede0; font-size: 2rem; line-height: 1; background: rgba(255,255,255,0.08);
+}
+.lightbox-nav{
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 48px; height: 64px; color: #f4ede0; font-size: 2.4rem; line-height: 1;
+  background: rgba(255,255,255,0.06); border-radius: 4px;
+}
+.lightbox-prev{ left: 2vw; }
+.lightbox-next{ right: 2vw; }
+.lightbox-close:hover, .lightbox-nav:hover{ background: rgba(255,255,255,0.18); }
+.lightbox button:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.lightbox [hidden]{ display: none; }
+/* スマホ：前後ボタンは写真の下に置き、写真を隠さない */
+@media (max-width: 700px){
+  .lightbox img{ max-width: 94vw; max-height: 70vh; max-height: 70dvh; }
+  .lightbox-nav{ top: auto; bottom: max(1.2rem, env(safe-area-inset-bottom)); transform: none; }
+  .lightbox-prev{ left: 22vw; }
+  .lightbox-next{ right: 22vw; }
+}
+/* サムネイル：リンクを枠いっぱいに広げ、キーボードでも選べるように */
+.gallery-grid .g-photo a{ display: block; width: 100%; height: 100%; }
+.gallery-grid .g-photo a:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* --- イベント実績記事 --- */
 .event-article{ border: 1px solid var(--jc-line-light); margin-bottom: 2rem; padding: 2rem; }
@@ -85,3 +112,34 @@
 .legal-table th{ width: 30%; background: rgba(20,16,13,0.04); }
 /* --- 明るい背景セクション内の見出しが白く消える問題の修正 --- */
 body.page .sec-light h1, body.page .sec-light h2, body.page .sec-light h3, body.page .sec-light .mincho{ color: #22201c; }
+
+
+/* 2026-12 改善提案：お問い合わせページのすぐ連絡できる導線 */
+.quick-contact{ border: 1px solid rgba(255,255,255,0.16); padding: 1.4rem 1.6rem; margin-bottom: 2rem; text-align: center; }
+.quick-contact p{ margin-bottom: 1rem; }
+.quick-contact .btn-group{ justify-content: center; }
+@media (max-width: 560px){ .quick-contact .btn{ width: 100%; } }
+
+/* 写真の注記（イメージ写真の表記など） */
+.photo-figure{ margin: 0 0 1.4rem; }
+.photo-note{ font-size: 0.8rem; color: var(--text-sub); margin-top: 0.5rem; text-align: right; }
+
+/* 拡大表示：大きな写真の読み込み中は「読み込み中」を表示 */
+.lightbox::before{
+  content: "読み込み中…"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  color: #f4ede0; font-size: 0.9rem; opacity: 0; transition: opacity .2s ease; pointer-events: none;
+}
+.lightbox.is-loading::before{ opacity: 0.8; }
+.lightbox.is-loading img{ opacity: 0; }
+
+/* 予約フォーム：同意欄・入力エラー・送信結果・迷惑送信対策 */
+.form-agree label{ display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.form-agree input[type="checkbox"]{ width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+.form-hp{ position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.form-row .field-error{ display: block; color: #f0a37c; font-size: 0.85rem; margin-top: 0.4rem; }
+.form-row [aria-invalid="true"]{ border-color: #f0a37c !important; }
+.form-status{ border: 1px solid rgba(255,255,255,0.2); padding: 1.2rem 1.4rem; line-height: 1.9; }
+.form-status.is-success{ border-color: var(--accent); }
+.form-status.is-error, .form-status.is-notice{ border-color: #f0a37c; }
+.form-status .btn-group{ margin-top: 1rem; }
+button[type="submit"][disabled]{ opacity: 0.6; cursor: wait; }
