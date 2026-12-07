@@ -123,3 +123,11 @@ body.page .sec-light h1, body.page .sec-light h2, body.page .sec-light h3, body.
 /* 写真の注記（イメージ写真の表記など） */
 .photo-figure{ margin: 0 0 1.4rem; }
 .photo-note{ font-size: 0.8rem; color: var(--text-sub); margin-top: 0.5rem; text-align: right; }
+
+/* 拡大表示：大きな写真の読み込み中は「読み込み中」を表示 */
+.lightbox::before{
+  content: "読み込み中…"; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  color: #f4ede0; font-size: 0.9rem; opacity: 0; transition: opacity .2s ease; pointer-events: none;
+}
+.lightbox.is-loading::before{ opacity: 0.8; }
+.lightbox.is-loading img{ opacity: 0; }

@@ -40,12 +40,27 @@
     return triggers.filter(function (a) { return !a.closest('[hidden]'); });
   }
 
+  function fullSrc(a) { return a.getAttribute('data-full') || a.getAttribute('href'); }
+
+  // 前後の写真を先に読み込んでおき、切り替えを速くする
+  function preload(i) {
+    if (!list.length) return;
+    var a = list[(i + list.length) % list.length];
+    var img = new Image();
+    img.src = fullSrc(a);
+  }
+
   function render() {
     var a = list[index];
     var thumb = a.querySelector('img');
-    lbImg.removeAttribute('src');
+    var src = fullSrc(a);
+    lightbox.classList.add('is-loading');
+    lbImg.onload = lbImg.onerror = function () { lightbox.classList.remove('is-loading'); };
     lbImg.alt = thumb ? thumb.alt : '';
-    lbImg.src = a.getAttribute('data-full') || a.getAttribute('href');
+    lbImg.src = src;
+    if (lbImg.complete && lbImg.naturalWidth) lightbox.classList.remove('is-loading');
+    preload(index + 1);
+    preload(index - 1);
     lbCap.textContent = a.getAttribute('data-caption') || '';
     var many = list.length > 1;
     if (lbPrev) lbPrev.hidden = !many;
@@ -76,7 +91,11 @@
     document.body.style.top = '';
     document.body.style.left = '';
     document.body.style.right = '';
+    // ページ全体のなめらかスクロール設定の影響を受けず、元の位置へ一瞬で戻す
+    var root = document.documentElement, prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
     window.scrollTo(0, scrollY);
+    root.style.scrollBehavior = prev;
     lbImg.removeAttribute('src');
     if (opener) opener.focus();
   }
