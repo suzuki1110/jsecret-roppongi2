@@ -5,20 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>J.secret（ジ・シクレ）六本木｜六本木の貸切プライベート空間</title>
 <meta name="description" content="六本木にある、仲間だけの貸切プライベート空間 J.secret。BBQ、パーティー、ライブ、ダンス、誕生日会まで、過ごし方は自由です。">
-
-<!-- DEMO ONLY: 正式公開時に下のnoindex行を削除してください -->
-<meta name="robots" content="noindex, nofollow, noarchive">
-
-<!-- OGP: 正式URL・OGP画像が決まり次第、以下を差し替えてください -->
+<link rel="canonical" href="https://j-secret.jp/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="J.secret 六本木">
 <meta property="og:title" content="J.secret（ジ・シクレ）六本木｜六本木の貸切プライベート空間">
 <meta property="og:description" content="六本木にある、仲間だけの貸切プライベート空間 J.secret。BBQ、パーティー、ライブ、ダンス、誕生日会まで、過ごし方は自由です。">
-<meta property="og:image" content="./assets/images/hero/hero-01-entrance.jpg">
-<!-- <meta property="og:url" content="[要確認：正式URL]"> -->
+<meta property="og:url" content="https://j-secret.jp/">
+<meta property="og:image" content="https://j-secret.jp/assets/images/hero/hero-01-entrance.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+
+<!-- 公開前のため検索除外中。正式公開の確認後に次の1行を削除する（監査H5） -->
+<meta name="robots" content="noindex, nofollow, noarchive">
+
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700;900&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
 <link rel="stylesheet" href="./assets/css/reset.css">
 <link rel="stylesheet" href="./assets/css/common.css">
@@ -29,9 +35,12 @@
   "@context": "https://schema.org",
   "@type": "EventVenue",
   "name": "J.secret（ジ・シクレ）六本木",
+  "url": "https://j-secret.jp/",
+  "image": "https://j-secret.jp/assets/images/hero/hero-01-entrance.jpg",
   "description": "六本木にある、仲間だけの貸切プライベート空間。BBQ、パーティー、ライブ、ダンスなど幅広い用途に対応。",
   "address": {
     "@type": "PostalAddress",
+    "postalCode": "106-0032",
     "streetAddress": "六本木3-3-25 1F",
     "addressLocality": "港区",
     "addressRegion": "東京都",
@@ -43,7 +52,6 @@
 </head>
 <body class="home">
 
-<!-- <div class="demo-banner">これはデモ版です。現在フォームからの送信はできません</div> -->
 
 <header class="site-header">
   <a href="./index.html" class="logo">J.secret</a>
@@ -65,8 +73,9 @@
 <div class="overlay-menu">
   <button class="overlay-close" aria-label="メニューを閉じる">×</button>
   <nav aria-label="グローバルナビゲーション">
-    <a href="./index.html"><span class="en">HOME</span>ホーム</a>
+    <a href="./index.html" aria-current="page"><span class="en">HOME</span>ホーム</a>
     <a href="./concept.html"><span class="en">CONCEPT</span>J secretについて</a>
+    <a href="./why.html"><span class="en">WHY J.secret</span>3つのなぜ</a>
     <a href="./courses/index.html"><span class="en">COURSE</span>コース</a>
     <a href="./usecase.html"><span class="en">SCENE</span>利用シーン</a>
     <a href="./gallery.html"><span class="en">SPACE &amp; GALLERY</span>空間・写真</a>
@@ -93,33 +102,33 @@
     </div>
   </div>
   <div class="hero-slide align-top-left">
-    <img src="./assets/images/party/party-group-large.jpg" alt="完全貸切の店内で自由に過ごす仲間の様子" width="1440" height="1920" loading="lazy">
+    <img data-src="./assets/images/party/party-group-large.jpg" alt="完全貸切の店内で自由に過ごす仲間の様子" width="1440" height="1920">
     <div class="hero-inner">
       <div class="hero-copy">
         <span class="en">FREE &amp; PRIVATE</span>
-        <h1>仲間だけで、<br>自由に楽しむ。</h1>
+        <h2>仲間だけで、<br>自由に楽しむ。</h2>
         <p class="sub">一組だけのプライベート空間だから、会話も余興もカラオケも自由。</p>
         <a class="btn btn-primary" href="./usecase.html">利用シーンを見る</a>
       </div>
     </div>
   </div>
   <div class="hero-slide align-top-left">
-    <img src="./assets/images/party/party-balloon.jpg" alt="多様な目的で利用されるパーティーの様子" width="1478" height="1108" loading="lazy">
+    <img data-src="./assets/images/party/party-balloon.jpg" alt="多様な目的で利用されるパーティーの様子" width="1478" height="1108">
     <div class="hero-inner">
       <div class="hero-copy">
         <span class="en">FOR EVERY GATHERING</span>
-        <h1>集まる理由に合わせて、<br>自由に。</h1>
+        <h2>集まる理由に合わせて、<br>自由に。</h2>
         <p class="sub">会社の打ち上げ、ママ友会、イベントまで。目的に合わせた使い方を一緒に考えます。</p>
         <a class="btn btn-primary" href="./contact.html">利用内容を相談する</a>
       </div>
     </div>
   </div>
   <div class="hero-slide align-bottom-left">
-    <img src="./assets/images/hero/hero-01-entrance.jpg" alt="J.secret 六本木 一軒家の入口" width="1416" height="920" loading="lazy">
+    <img data-src="./assets/images/hero/hero-01-entrance.jpg" alt="J.secret 六本木 一軒家の入口" width="1416" height="920">
     <div class="hero-inner">
       <div class="hero-copy">
         <span class="en">A WHOLE HOUSE, ALL YOURS</span>
-        <h1>六本木の一軒家を、<br>仲間だけで貸切に。</h1>
+        <h2>六本木の一軒家を、<br>仲間だけで貸切に。</h2>
         <p class="sub">他のお客様と同席しない完全貸切。<br>食事からカラオケまで、そのまま楽しめます。</p>
         <a class="btn btn-primary" href="./concept.html">貸切について見る</a>
       </div>
@@ -181,27 +190,27 @@
         <p>プロジェクトの打ち上げ、歓送迎会、社内懇親会に。挨拶や余興、カラオケまで一つの会場で楽しめます。</p>
       </a>
       <a class="scene-item scene-item-lg" href="./usecase.html#karaoke">
-        <div class="photo"><img src="./assets/images/live/live-piano.jpg" alt="二次会・カラオケの様子" width="1440" height="810" loading="lazy"></div>
+        <div class="photo"><img src="./assets/images/live/live-piano.jpg" alt="ピアノの生演奏" width="1440" height="810" loading="lazy"></div>
         <h3>二次会・カラオケ</h3>
         <p>食事が終わった後も会場を移動せず、そのまま二次会へ。カラオケを楽しみながら延長利用も事前に相談できます。</p>
       </a>
       <a class="scene-item" href="./usecase.html#family">
-        <div class="photo"><img src="./assets/images/family/family-kids.jpg" alt="ママ友会・子ども連れ利用の様子" width="1265" height="711" loading="lazy"></div>
+        <div class="photo"><img src="./assets/images/family/family-kids.jpg" alt="子どもたちが集まったパーティーの様子" width="1265" height="711" loading="lazy"></div>
         <h3>ママ友会・子ども連れ</h3>
         <p>完全貸切だから、子どもの声や周囲の視線を気にしすぎず利用できます。</p>
       </a>
       <a class="scene-item" href="./usecase.html#event">
-        <div class="photo"><img src="./assets/images/dance/dance-belly.jpg" alt="イベントスペース利用の様子" width="1567" height="1045" loading="lazy"></div>
+        <div class="photo"><img src="./assets/images/dance/dance-belly.jpg" alt="ベリーダンスイベントの集合写真" width="1567" height="1045" loading="lazy"></div>
         <h3>イベントスペース</h3>
         <p>音楽イベント、交流会、発表会、社内企画など、目的に合わせて利用できます。</p>
       </a>
       <a class="scene-item" href="./usecase.html#birthday">
-        <div class="photo"><img src="./assets/images/party/party-halloween.jpg" alt="誕生日・記念日利用の様子" width="1440" height="1440" loading="lazy"></div>
+        <div class="photo"><img src="./assets/images/party/party-halloween.jpg" alt="夜のテラスに用意したBBQテーブル" width="1440" height="1440" loading="lazy"></div>
         <h3>誕生日・記念日</h3>
         <p>料理、ケーキ、装飾などを相談しながら、特別な会をつくれます。</p>
       </a>
       <a class="scene-item" href="./usecase.html#privacy">
-        <div class="photo"><img src="./assets/images/exterior/exterior-night.jpg" alt="プライバシーを重視した集まりの様子" width="673" height="419" loading="lazy"></div>
+        <div class="photo"><img src="./assets/images/exterior/exterior-night.jpg" alt="夜のJ.secret入口" width="960" height="720" loading="lazy"></div>
         <h3>プライバシー重視の集まり</h3>
         <p>他のお客様と同席しないため、周囲を気にしない集まりにもご利用いただけます。</p>
       </a>
@@ -268,7 +277,7 @@
     <p style="text-align:center; max-width:34em; margin:0 auto 2.4rem; color:var(--jc-ash);">
       BBQや貸切パーティー、イベントや店内の様子をご紹介しています。
     </p>
-    <!-- Instagram埋め込み: 実際のアカウントが確定次第、SnapWidget等の埋め込みコードに差し替えてください -->
+    <!-- Instagram: アカウント未確定のため保留中（監査M4・確認事項Q20） -->
     <div class="instagram-embed">
       <p>[要確認：Instagramアカウント埋め込みコード]</p>
     </div>
@@ -363,6 +372,7 @@
   <span class="mincho">J.secret 六本木</span>
   <div class="flinks">
     <a href="./concept.html">J secretについて</a>
+    <a href="./why.html">3つのなぜ</a>
     <a href="./courses/index.html">コース</a>
     <a href="./usecase.html">利用シーン</a>
     <a href="./gallery.html">空間・写真</a>
@@ -383,7 +393,6 @@
 
 <nav class="sticky-cta" aria-label="お問い合わせ">
   <ul>
-    <!-- [要確認：LINE公式アカウントURL] 確定次第、下のhref="#"を差し替えてください -->
     <li><a href="https://lin.ee/gGjYXl0" target="_blank" rel="noopener"><span class="cta-icon">💬</span>LINEで相談</a></li>
     <li><a href="./contact.html"><span class="cta-icon">📅</span>空き状況を確認</a></li>
     <li><a href="tel:0362778313"><span class="cta-icon">📞</span>電話</a></li>

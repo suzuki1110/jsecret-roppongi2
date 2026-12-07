@@ -36,12 +36,39 @@
 .lightbox{
   position: fixed; inset: 0; z-index: 300; background: rgba(10,8,6,0.94);
   display: flex; align-items: center; justify-content: center;
-  opacity: 0; pointer-events: none; transition: opacity .3s ease;
+  opacity: 0; pointer-events: none; visibility: hidden;
+  transition: opacity .3s ease, visibility 0s linear .3s;
 }
-.lightbox.is-open{ opacity: 1; pointer-events: auto; }
-.lightbox img{ max-width: 90vw; max-height: 82vh; object-fit: contain; }
-.lightbox figcaption{ color: #f4ede0; text-align: center; margin-top: 1rem; font-size: 0.85rem; }
-.lightbox-close{ position: absolute; top: 1.6rem; right: 5vw; color: #f4ede0; font-size: 1.8rem; width: 44px; height: 44px; }
+.lightbox.is-open{ opacity: 1; pointer-events: auto; visibility: visible; transition: opacity .3s ease; }
+.lightbox figure{ margin: 0; display: flex; flex-direction: column; align-items: center; }
+/* 縦横比を保ったまま、画面内（横90%・縦80%）に収める */
+.lightbox img{ width: auto; height: auto; max-width: 90vw; max-height: 80vh; max-height: 80dvh; object-fit: contain; }
+.lightbox figcaption{ color: #f4ede0; text-align: center; margin-top: 1rem; font-size: 0.9rem; padding: 0 1rem; }
+.lightbox-close{
+  position: absolute; top: max(1rem, env(safe-area-inset-top)); right: 4vw; z-index: 2;
+  width: 48px; height: 48px; border-radius: 50%;
+  color: #f4ede0; font-size: 2rem; line-height: 1; background: rgba(255,255,255,0.08);
+}
+.lightbox-nav{
+  position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 48px; height: 64px; color: #f4ede0; font-size: 2.4rem; line-height: 1;
+  background: rgba(255,255,255,0.06); border-radius: 4px;
+}
+.lightbox-prev{ left: 2vw; }
+.lightbox-next{ right: 2vw; }
+.lightbox-close:hover, .lightbox-nav:hover{ background: rgba(255,255,255,0.18); }
+.lightbox button:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.lightbox [hidden]{ display: none; }
+/* スマホ：前後ボタンは写真の下に置き、写真を隠さない */
+@media (max-width: 700px){
+  .lightbox img{ max-width: 94vw; max-height: 70vh; max-height: 70dvh; }
+  .lightbox-nav{ top: auto; bottom: max(1.2rem, env(safe-area-inset-bottom)); transform: none; }
+  .lightbox-prev{ left: 22vw; }
+  .lightbox-next{ right: 22vw; }
+}
+/* サムネイル：リンクを枠いっぱいに広げ、キーボードでも選べるように */
+.gallery-grid .g-photo a{ display: block; width: 100%; height: 100%; }
+.gallery-grid .g-photo a:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 
 /* --- イベント実績記事 --- */
 .event-article{ border: 1px solid var(--jc-line-light); margin-bottom: 2rem; padding: 2rem; }

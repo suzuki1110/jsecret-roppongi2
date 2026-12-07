@@ -53,7 +53,7 @@
   display: block; font-family: var(--jc-font-en); font-style: italic;
   letter-spacing: 0.18em; font-size: 0.85rem; color: var(--jc-gold); margin-bottom: 0.9rem;
 }
-.hero-copy h1{
+.hero-copy h1, .hero-copy h2{
   font-size: clamp(2.1rem, 4.5vw, 4rem);
   line-height: 1.35;
   font-weight: 600;

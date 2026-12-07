@@ -28,7 +28,9 @@
   function openMenu() {
     if (!overlayMenu || !menuToggle) return;
     overlayMenu.classList.add('is-open');
+    overlayMenu.setAttribute('aria-hidden', 'false');
     menuToggle.setAttribute('aria-expanded', 'true');
+    menuToggle.setAttribute('aria-label', 'メニューを閉じる');
     document.body.style.overflow = 'hidden';
     var firstLink = overlayMenu.querySelector('a');
     if (firstLink) firstLink.focus();
@@ -36,19 +38,30 @@
   function closeMenu() {
     if (!overlayMenu || !menuToggle) return;
     overlayMenu.classList.remove('is-open');
+    overlayMenu.setAttribute('aria-hidden', 'true');
     menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'メニューを開く');
     document.body.style.overflow = '';
     menuToggle.focus();
   }
   if (menuToggle && overlayMenu) {
+    overlayMenu.id = overlayMenu.id || 'site-menu';
+    overlayMenu.setAttribute('aria-hidden', 'true');
+    menuToggle.setAttribute('aria-controls', overlayMenu.id);
     menuToggle.addEventListener('click', function () {
       var isOpen = overlayMenu.classList.contains('is-open');
       if (isOpen) { closeMenu(); } else { openMenu(); }
     });
     if (overlayClose) overlayClose.addEventListener('click', closeMenu);
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && overlayMenu.classList.contains('is-open')) {
-        closeMenu();
+      if (!overlayMenu.classList.contains('is-open')) return;
+      if (e.key === 'Escape') { closeMenu(); return; }
+      // メニューが開いている間は、Tab キーの移動をメニューの中だけにする
+      if (e.key === 'Tab') {
+        var f = overlayMenu.querySelectorAll('a, button');
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
       }
     });
     // メニュー内リンクをクリックしたら閉じる

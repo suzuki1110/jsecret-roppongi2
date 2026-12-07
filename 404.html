@@ -5,21 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ページが見つかりません｜J.secret 六本木</title>
 <meta name="robots" content="noindex, nofollow">
+<!-- どの階層のURLで表示されても画像・CSSを読めるよう、基準パスを設定（GitHub Pages / Xserver 両対応） -->
+<script>document.write('<base href="' + (/github\.io$/.test(location.hostname) ? '/jsecret-roppongi2/' : '/') + '">');</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./assets/css/reset.css">
-<link rel="stylesheet" href="./assets/css/common.css">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/reset.css">
+<link rel="stylesheet" href="assets/css/common.css">
 <style>
-  body{ display:flex; align-items:center; justify-content:center; min-height:100svh; text-align:center; padding:2rem; }
-  .wrap h1{ font-size:2.2rem; margin-bottom:1rem; }
-  .wrap p{ color:var(--jc-ash); margin-bottom:2rem; }
+  .nf{ min-height:100svh; display:flex; align-items:center; justify-content:center; text-align:center; padding:6rem 6vw; }
+  .nf .logo{ display:inline-block; font-family:var(--jc-font-mincho); font-weight:700; letter-spacing:0.08em; color:var(--jc-gold); margin-bottom:2.4rem; }
+  .nf h1{ font-size:clamp(1.6rem,5vw,2.2rem); margin-bottom:1rem; }
+  .nf p{ color:var(--text-sub); margin-bottom:2rem; }
+  .nf .btn-group{ justify-content:center; }
+  .nf-links{ display:flex; flex-wrap:wrap; justify-content:center; gap:0.4rem 1.2rem; margin-top:2.4rem; font-size:0.95rem; }
+  .nf-links a{ color:#d3a25d; padding:0.5rem 0.2rem; }
 </style>
 </head>
 <body class="page">
-  <div class="wrap">
+<main class="nf">
+  <div>
+    <a class="logo" href="index.html">J.secret</a>
     <h1>ページが見つかりません</h1>
-    <p>お探しのページは移動または削除された可能性があります。</p>
-    <a class="btn btn-primary" href="./index.html">トップページへ戻る</a>
+    <p>お探しのページは移動または削除された可能性があります。<br>ご予約・空き状況のご相談は、下のボタンからどうぞ。</p>
+    <div class="btn-group">
+      <a class="btn btn-primary" href="contact.html">空き状況を相談する</a>
+      <a class="btn btn-outline" href="index.html">トップページへ戻る</a>
+    </div>
+    <nav class="nf-links" aria-label="主なページ">
+      <a href="courses/index.html">コース・料金</a>
+      <a href="usecase.html">利用シーン</a>
+      <a href="gallery.html">空間・写真</a>
+      <a href="access.html">アクセス</a>
+      <a href="faq.html">よくある質問</a>
+    </nav>
   </div>
+</main>
+<nav class="sticky-cta" aria-label="お問い合わせ">
+  <ul>
+    <li><a href="https://lin.ee/gGjYXl0" target="_blank" rel="noopener"><span class="cta-icon">💬</span>LINEで相談</a></li>
+    <li><a href="contact.html"><span class="cta-icon">📅</span>空き状況を確認</a></li>
+    <li><a href="tel:0362778313"><span class="cta-icon">📞</span>電話</a></li>
+  </ul>
+</nav>
 </body>
 </html>

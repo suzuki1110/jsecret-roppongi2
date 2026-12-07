@@ -12,6 +12,14 @@
   var current = slides.findIndex(function (s) { return s.classList.contains('is-active'); });
   if (current < 0) current = 0;
 
+  // 2枚目以降の写真は、表示が近づいてから読み込む（初回表示を軽くするため）
+  function ensureLoaded(i) {
+    var img = slides[i] && slides[i].querySelector('img[data-src]');
+    if (img) { img.src = img.getAttribute('data-src'); img.removeAttribute('data-src'); }
+  }
+  if (document.readyState === 'complete') { ensureLoaded((current + 1) % slides.length); }
+  else { window.addEventListener('load', function () { ensureLoaded((current + 1) % slides.length); }); }
+
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var intervalMs = 7000; // 6〜8秒でクロスフェード
   var timer = null;
@@ -43,6 +51,8 @@
   }
 
   function show(index) {
+    ensureLoaded(index);
+    ensureLoaded((index + 1) % slides.length);
     slides[current].classList.remove('is-active');
     if (dots[current]) dots[current].classList.remove('is-active');
     current = index;
