@@ -112,3 +112,10 @@
 .legal-table th{ width: 30%; background: rgba(20,16,13,0.04); }
 /* --- 明るい背景セクション内の見出しが白く消える問題の修正 --- */
 body.page .sec-light h1, body.page .sec-light h2, body.page .sec-light h3, body.page .sec-light .mincho{ color: #22201c; }
+
+
+/* 2026-12 改善提案：お問い合わせページのすぐ連絡できる導線 */
+.quick-contact{ border: 1px solid rgba(255,255,255,0.16); padding: 1.4rem 1.6rem; margin-bottom: 2rem; text-align: center; }
+.quick-contact p{ margin-bottom: 1rem; }
+.quick-contact .btn-group{ justify-content: center; }
+@media (max-width: 560px){ .quick-contact .btn{ width: 100%; } }

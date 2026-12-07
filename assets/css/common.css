@@ -453,8 +453,21 @@ body.page .sec-light :is(.card, .voice-card, .c-card, .event-article, .voice-ful
 /* 暗い背景の上に置かれた「濃い文字のボタン」を明るくする */
 body.page section:not(.sec-light) .btn-outline-dark{ color: var(--text-main); border-color: rgba(255,255,255,0.3); }
 body.page section:not(.sec-light) .btn-outline-dark:hover{ background: rgba(255,255,255,0.08); }
+
+
+/* ============================================================
+   2026-12 改善提案：スマホ固定ボタン（予約導線）・写真のトリミング
+   ============================================================ */
+@media (max-width: 760px){
+  .sticky-cta a{ font-size: 0.78rem; font-weight: 500; min-height: 60px; }
+  .sticky-cta .cta-main a{ background: var(--accent); color: var(--bg-dark); font-weight: 700; }
+}
+/* 縦長の集合写真は、顔が切れないよう上寄りで切り抜く */
+img[src*="party-group-large"]{ object-position: center 30%; }
+img[src*="family-kids"]{ object-position: center 40%; }
 /* 固定ボタンの文字色を明示（下層ページのリンク色指定に上書きされないように） */
 .sticky-cta ul li a:not(.btn){ color: var(--text-main); }
+@media (max-width: 760px){ .sticky-cta ul li.cta-main a:not(.btn){ color: var(--bg-dark); } }
 /* 暗い色のカード：文字が枠の端に貼りつかないよう内側に余白（監査M9） */
 body.page .card h3, body.page .card p{ padding-left: 1rem; padding-right: 1rem; }
 body.page .card{ padding-bottom: 0.8rem; }

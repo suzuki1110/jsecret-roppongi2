@@ -74,6 +74,14 @@
 
 <section>
   <div class="section-inner" style="max-width:760px;">
+    <div class="quick-contact">
+      <p>お急ぎの方・空き状況の確認は、LINEまたはお電話でもご相談いただけます。</p>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="https://lin.ee/gGjYXl0" target="_blank" rel="noopener">LINEで相談する</a>
+        <a class="btn btn-outline" href="tel:0362778313">電話する 03-6277-8313</a>
+      </div>
+    </div>
+
     <div class="form-notice">
       これはデモ版です。現在フォームからの送信はできません。<br>
       正式公開時にフォーム送信機能（外部フォームサービスまたはWordPress実装）を追加してください。
@@ -89,21 +97,21 @@
       <div class="form-2col">
         <div class="form-row">
           <label for="f-name">お名前<span class="req">必須</span></label>
-          <input type="text" id="f-name" name="name" required>
+          <input type="text" id="f-name" name="name" autocomplete="name" required>
         </div>
         <div class="form-row">
           <label for="f-org">会社名・団体名<span class="opt">任意</span></label>
-          <input type="text" id="f-org" name="organization">
+          <input type="text" id="f-org" name="organization" autocomplete="organization">
         </div>
       </div>
       <div class="form-2col">
         <div class="form-row">
           <label for="f-email">メールアドレス<span class="req">必須</span></label>
-          <input type="email" id="f-email" name="email" required>
+          <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required>
         </div>
         <div class="form-row">
           <label for="f-tel">電話番号<span class="req">必須</span></label>
-          <input type="tel" id="f-tel" name="tel" required>
+          <input type="tel" id="f-tel" name="tel" autocomplete="tel" inputmode="tel" required>
         </div>
       </div>
       <div class="form-2col">
@@ -119,7 +127,7 @@
       <div class="form-2col">
         <div class="form-row">
           <label for="f-people">利用人数<span class="opt">任意</span></label>
-          <input type="text" id="f-people" name="people">
+          <input type="text" id="f-people" name="people" inputmode="numeric" placeholder="例：25">
         </div>
         <div class="form-row">
           <label for="f-course">希望コース<span class="opt">任意</span></label>
@@ -146,8 +154,8 @@
         </select>
       </div>
       <div class="form-row">
-        <label>下見希望<span class="opt">任意</span></label>
-        <select name="viewing">
+        <label for="f-viewing">下見希望<span class="opt">任意</span></label>
+        <select id="f-viewing" name="viewing">
           <option value="no">希望しない</option>
           <option value="yes">下見を希望する</option>
         </select>
@@ -188,7 +196,7 @@
 <nav class="sticky-cta" aria-label="お問い合わせ">
   <ul>
     <li><a href="https://lin.ee/gGjYXl0" target="_blank" rel="noopener"><span class="cta-icon">💬</span>LINEで相談</a></li>
-    <li><a href="contact.html"><span class="cta-icon">📅</span>空き状況を確認</a></li>
+    <li class="cta-main"><a href="contact.html"><span class="cta-icon">📅</span>空き状況を確認</a></li>
     <li><a href="tel:0362778313"><span class="cta-icon">📞</span>電話</a></li>
   </ul>
 </nav>
