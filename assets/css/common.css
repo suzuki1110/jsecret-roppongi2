@@ -473,3 +473,5 @@ body.page .card h3, body.page .card p{ padding-left: 1rem; padding-right: 1rem; 
 body.page .card{ padding-bottom: 0.8rem; }
 /* 一覧表示用の見出し（ボタンではない .faq-q）は左寄せに。FAQの開閉ボタンは従来どおり */
 div.faq-q{ justify-content: flex-start; }
+/* 予約フォーム有効化までの暫定：スマホ固定ボタンは「LINEで空き状況を相談」「電話」の2つ */
+.sticky-cta li.cta-main{ flex: 2; }
